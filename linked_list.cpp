@@ -1,39 +1,31 @@
 #include<iostream>
+#include<string>
 #include<vector>
 using namespace std;
 
 struct  Student{
     string name;
     int ID;
-     Student *next;
-};  Student *head = NULL;
+    Student *next;
+};  Student *head = nullptr;
 
-void add_Student_to_end(){
-     Student *temp=new  Student;
-    cout<<"Enter name: ";
-    cin>>temp-> name;
-    cout<<"Enter ID: ";
-    cin>>temp-> ID;
-    temp ->next = NULL;
+void add_Student_to_end(string name, int ID, Student *head){
+     Student *temp=new  Student{name, ID,nullptr};
 
-    if (head == NULL){
+    if (head == nullptr) {
         head = temp;
     }
     else{
          Student *current = head;
-        while (current->next != NULL){
+        while (current->next != nullptr){
             current = current->next;
         }
         current->next = temp;
     }
 }
 
-void add_Student_to_beginning(){
-     Student *temp=new  Student;
-    cout<<"Enter name: ";
-    cin>>temp-> name;
-    cout<<"Enter ID: ";
-    cin>>temp-> ID;
+void add_Student_to_beginning(string name, int ID, Student *head) {
+    Student *temp = new Student{name, ID, nullptr};
     temp ->next = head;
     head = temp;
 
@@ -42,11 +34,6 @@ void add_Student_to_beginning(){
 
 void add_Student_at_position(int position){
     Student *temp=new  Student;
-    cout<<"Enter name: ";
-    cin>>temp-> name;
-    cout<<"Enter ID: ";
-    cin>>temp-> ID;
-
     if (position == 0) {
         temp->next = head;
         head = temp;
@@ -77,23 +64,60 @@ void printList( Student* head) { //display forward
         current = current->next;
     }
 }
-void printListBackwards( Student* head){
-      Student* current = head;
-      vector<int> arr;
-      while (current != nullptr) {
-        for(int i=0; i<arr.size(); i++){
-             arr[i] =(current->ID);}
-            current = current->next;
-        }
-        cout << "Linked_List in reverse order: ";
-        for (int i = arr.size() - 1; i >= 0; i--) {
-            cout << arr[i] << " ";
-        }
+// Reverse the links iteratively and return the new head.
+Student* reverseList(Student* head) {
+    Student* prev = nullptr;
+    Student* current = head;
 
+    while (current != nullptr) {
+        Student* next = current->next; // Save the rest before changing the link.
+        current->next = prev;
+        prev = current;
+        current = next;
+    }
 
-
+    return prev;
 }
+
+
+Student printListBackwards( Student* head){
+      Student* nxt = NULL;
+      Student *prev =NULL;
+      Student* current = head;
+
+      while(current !=NULL){
+        nxt=current->next;
+        current->next=prev;
+        prev=current;
+        current=nxt;
+         return *prev;
+      }
+         
+        }
+
+
+
+
+     /* vector<int> arr;
+      while (current != nullptr) {
+        arr.push_back(current->ID);
+        current = current->next;
+      }
+      cout << "Linked_List in reverse order: ";
+      for (int i = static_cast<int>(arr.size()) - 1; i >= 0; i--) {
+          cout << arr[i] << " ";
+      }
+      cout << endl;*/
+
+
+
+
 int main(){
+
+     cout<<"Enter name: ";
+    cin>>temp-> name;
+    cout<<"Enter ID: ";
+    cin>>temp-> ID;
 
 
     add_Student_to_end();
@@ -111,6 +135,10 @@ int main(){
     cin>>pos;
     add_Student_at_position(pos);
     cout<<"Student added at a position: ";
+    printList(head);
+
+    head = reverseList(head);
+    cout << "Reversed linked list:" << endl;
     printList(head);
     
 

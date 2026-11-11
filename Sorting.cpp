@@ -116,6 +116,13 @@ void printArray(const int arr[], int size) {
 
 
 int main(){
+
+
+// enter array or go with default array 
+// choose a sorting algorithm to sort the array
+// display the sorted array
+
+
     int arr[] = {11,5,7,23,4};
 
     int size=sizeof(arr)/sizeof(arr[0]);
