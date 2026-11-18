@@ -9,7 +9,7 @@ struct  Student{
     Student *next;
 };  Student *head = nullptr;
 
-void add_Student_to_end(string name, int ID, Student *head){
+void add_Student_to_end(string name, int ID, Student*& head){
      Student *temp=new  Student{name, ID,nullptr};
 
     if (head == nullptr) {
@@ -24,7 +24,7 @@ void add_Student_to_end(string name, int ID, Student *head){
     }
 }
 
-void add_Student_to_beginning(string name, int ID, Student *head) {
+void add_Student_to_beginning(string name, int ID, Student*& head) {
     Student *temp = new Student{name, ID, nullptr};
     temp ->next = head;
     head = temp;
@@ -32,24 +32,24 @@ void add_Student_to_beginning(string name, int ID, Student *head) {
 }
 
 
-void add_Student_at_position(int position){
-    Student *temp=new  Student;
+bool add_Student_at_position(string name, int ID, Student*& head, int position){
     if (position == 0) {
-        temp->next = head;
-        head = temp;
-        return;
+        return false;
     }
 
-     Student *current = head;
+    if(position == 1){
+        add_Student_to_beginning(name, ID, head);
+    }
+
+    Student *current = head;
     for (int i = 0; i < position - 1 && current != nullptr; i++) {
         current = current->next;
     }
 
     if (current == nullptr) {
-        cout << "Position out of bounds." << endl;
-        delete temp; // Free the allocated memory
-        return;
+        return false;
     }
+    Student *temp=new  Student();
 
     temp->next = current->next;
     current->next = temp;
@@ -94,6 +94,14 @@ Student printListBackwards( Student* head){
       }
          
         }
+
+Student* Search (Student* head,int ID){
+    Student* temp= head;
+    while (temp!= nullptr){
+        if 
+    }
+
+}
 
 
 
