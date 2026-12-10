@@ -137,10 +137,10 @@ st[top] = result;
 }
     }
 
-cout << "Result: " << st[top];
-
-    
+cout << "Result: " << st[top];    
 }
+
+
 
 
 int main() {
