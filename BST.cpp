@@ -526,13 +526,12 @@ void search(int value){
 }
 
 //6. Counting the number of nodes
-int findSize(Node* curr){
-
-    if(curr == NULL){
+int findSize(Node* curr) {
+    if (curr == NULL) {
         return 0;
     }
 
-    return 1 + countNodes(curr->left) + countNodes(curr->right);
+    return 1 + findSize(curr->left) + findSize(curr->right);
 }
 
 int findHeight(Node* curr){
